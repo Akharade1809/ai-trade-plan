@@ -1,0 +1,7 @@
+# Production overrides (selected with ATP_ENV=prod).
+
+[plan]
+rule_fallback = false   # let the app show its own labelled sample plan instead of a server plan that looks AI-made
+
+[cache]
+backend = "redis"

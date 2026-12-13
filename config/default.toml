@@ -1,0 +1,43 @@
+# Defaults. Override per environment with config/<ATP_ENV>.toml, then with env vars
+# prefixed ATP_ (nested keys use "__", e.g. ATP_LLM__EFFORT=high).
+# Secrets never live here: ANTHROPIC_API_KEY and REDIS_URL come from the environment.
+
+[server]
+bind = "0.0.0.0:8080"
+handler_timeout_secs = 50
+body_limit_bytes = 16384
+
+[llm]
+enabled = true
+provider = "anthropic"          # "anthropic" | "gemini" | "openai_compatible" (OpenAI, Ollama/Llama, Groq, vLLM...)
+model = "claude-opus-5-5"       # must be a model of the chosen provider
+effort = "medium"               # Claude only. Set explicitly; tune with evals (spec §10.6)
+max_tokens = 16000
+timeout_secs = 45
+max_retries = 2
+# base_url unset = provider default (api.anthropic.com / api.openai.com/v1).
+# Set it for Llama/other servers, e.g. "http://localhost:11434/v1" (Ollama).
+# structured_output = "json_schema"   # openai_compatible only; "json_object" for servers without json_schema
+
+[plan]
+# Server-side rule plan when the LLM fails. Turn off in prod if you prefer a 503 so the
+# app shows its own "AI service offline" sample plan (spec §5 note).
+rule_fallback = true
+pivot_tolerance = 0.5           # reject the request if client pivots differ by more than this
+level_band_pct = 3.0            # every level must sit within ±3% of LTP
+max_offset_steps = 10
+max_lots = 10
+
+[cache]
+backend = "moka"                # "moka" (single node) | "redis" (shared, needs REDIS_URL)
+min_ttl_secs = 300
+redis_timeout_ms = 200
+moka_max_entries = 10000
+
+[calendar]
+# NSE equity/F&O weekday trading holidays (YYYY-MM-DD). Weekends are handled in code.
+# Source: NSE circular for 2026. The 2027 list was not yet published as of 12 Dec 2026:
+# add it here as soon as NSE releases the circular.
+holidays = [
+  "2026-12-25",
+]

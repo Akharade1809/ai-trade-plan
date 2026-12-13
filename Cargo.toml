@@ -1,0 +1,40 @@
+[package]
+name = "ai-trade-plan"
+version = "0.1.0"
+edition = "2021"
+description = "AI Trade Plan backend for features/feature-ai-tradeplan (KMM)"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "ai-trade-plan"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "timeout", "limit"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+thiserror = "2"
+anyhow = "1"
+async-trait = "0.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+moka = { version = "0.12", features = ["future"] }                               # in-process cache (dev / single node)
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }   # shared cache (prod)
+sha2 = "0.10"
+figment = { version = "0.10", features = ["toml", "env"] }
+metrics = "0.24"
+metrics-exporter-prometheus = { version = "0.16", default-features = false }
+
+[dev-dependencies]
+wiremock = "0.6"
+tokio = { version = "1", features = ["test-util", "macros"] }
+http-body-util = "0.1"

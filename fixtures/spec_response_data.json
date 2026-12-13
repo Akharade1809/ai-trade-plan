@@ -1,0 +1,52 @@
+{
+  "planForDate": 1796236200000,
+  "bias": "BULLISH",
+  "confidence": 78,
+  "scenarios": [
+    {
+      "type": "BULLISH",
+      "triggerCondition": "SUSTAIN_ABOVE",
+      "triggerPrice": 25368,
+      "upperBound": null,
+      "target1": 25417,
+      "target2": 25465,
+      "stopLoss": 25277,
+      "note": "Go long only on a close above R1; stop below the pivot.",
+      "strategy": {
+        "name": "Bull Call Spread",
+        "legs": [
+          { "side": "BUY",  "optionType": "CE", "strike": 25300, "expiryType": "WEEKLY", "lots": 1 },
+          { "side": "SELL", "optionType": "CE", "strike": 25500, "expiryType": "WEEKLY", "lots": 1 }
+        ],
+        "maxProfit": null,
+        "maxLoss": null,
+        "margin": null
+      }
+    },
+    {
+      "type": "BEARISH",
+      "triggerCondition": "SUSTAIN_BELOW",
+      "triggerPrice": 25230,
+      "target1": 25139,
+      "target2": 25090,
+      "stopLoss": 25277,
+      "note": "Short only below S1.",
+      "strategy": { "name": "Bear Put Spread", "legs": [
+        { "side": "BUY",  "optionType": "PE", "strike": 25300, "expiryType": "WEEKLY", "lots": 1 },
+        { "side": "SELL", "optionType": "PE", "strike": 25100, "expiryType": "WEEKLY", "lots": 1 }
+      ] }
+    },
+    {
+      "type": "NO_TRADE",
+      "triggerCondition": "RANGE_BOUND",
+      "triggerPrice": 25230,
+      "upperBound": 25368,
+      "note": "Stay out while price chops between S1 and R1."
+    }
+  ],
+  "rationale": [
+    "EMA 20 is above EMA 50: the daily trend is up.",
+    "Breakout above the 4-session high 25325 confirms momentum.",
+    "RSI at 67 leaves room before overbought."
+  ]
+}

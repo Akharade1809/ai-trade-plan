@@ -1,0 +1,55 @@
+{
+  "instrumentKey": "NSE_INDEX|Nifty 50",
+  "lastTradedPrice": 25320.61,
+  "sessions": [
+    {
+      "timestamp": 1795545000000,
+      "open": 25159.56,
+      "high": 25226.41,
+      "low": 25043.9,
+      "close": 25107.49
+    },
+    {
+      "timestamp": 1795804200000,
+      "open": 25124.57,
+      "high": 25232.25,
+      "low": 25049.29,
+      "close": 25136.89
+    },
+    {
+      "timestamp": 1795890600000,
+      "open": 25144.32,
+      "high": 25308.32,
+      "low": 25080.53,
+      "close": 25210.31
+    },
+    {
+      "timestamp": 1796149800000,
+      "open": 25197.74,
+      "high": 25324.72,
+      "low": 25186.39,
+      "close": 25320.61
+    }
+  ],
+  "indicators": {
+    "ema20": 25118.0,
+    "ema50": 24900.0,
+    "rsi14": 67.0,
+    "trend": "UPTREND"
+  },
+  "pivotLevels": {
+    "pivot": 25277.24,
+    "r1": 25368.09,
+    "r2": 25416.57,
+    "s1": 25229.76,
+    "s2": 25138.91
+  },
+  "structure": {
+    "rangeHigh": 25324.72,
+    "rangeLow": 25043.9,
+    "higherHighs": 3,
+    "higherLows": 3,
+    "lowerHighs": 0,
+    "lowerLows": 0
+  }
+}
