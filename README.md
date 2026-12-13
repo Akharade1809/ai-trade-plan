@@ -7,6 +7,15 @@ the app, caches it, and returns it in the app's `BaseRestResponse<TradePlanRespo
 If anything fails, the app shows its own rule-based "Sample plan · AI service offline", so this
 service can be rolled out gradually.
 
+## Quick start (no setup needed)
+
+Nothing needs to be pre-installed. The scripts install Rust and build tools, create `.env`, build, and run.
+
+- **Mac / Linux:** open Terminal in this folder and run `./start.sh`
+- **Windows:** double-click `start.bat`
+
+When asked for a Groq API key, paste it, or press Enter to run on built-in rule plans. Server: http://localhost:8080.
+
 ## What you need
 
 | Need | Why | Where |

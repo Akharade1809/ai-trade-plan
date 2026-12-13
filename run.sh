@@ -42,5 +42,5 @@ case "${1:-}" in
       -H 'content-type: application/json' -d @fixtures/nifty_request.json
     echo
     ;;
-  *) exec cargo run ;;
+  *) exec cargo run ${ATP_RELEASE:+--release} ;;
 esac
